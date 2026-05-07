@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YTSearch – Find Any YouTube Video</title>
+  <meta name="description" content="Search YouTube videos instantly. No login, no data collected. See thumbnails, views, duration, publish date, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Hero / Search Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">▶</span>
+        <span class="logo-text">YTSearch</span>
+      </div>
+      <form id="search-form" class="search-form" autocomplete="off">
+        <div class="search-box">
+          <span class="search-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search YouTube videos…"
+            aria-label="Search YouTube videos"
+            spellcheck="false"
+          />
+          <button id="search-btn" type="submit" aria-label="Search">Search</button>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <!-- Results Area -->
+  <main id="main" class="main-content">
+    <!-- Landing state -->
+    <div id="landing" class="landing">
+      <div class="landing-icon">▶</div>
+      <h1 class="landing-title">Search Any YouTube Video</h1>
+      <p class="landing-sub">No login. No tracking. Just search.</p>
+    </div>
+
+    <!-- Results grid -->
+    <div id="results-meta" class="results-meta hidden"></div>
+    <div id="results-grid" class="results-grid"></div>
+
+    <!-- Sentinel for infinite scroll -->
+    <div id="scroll-sentinel" class="scroll-sentinel"></div>
+
+    <!-- Loading skeletons -->
+    <div id="loading" class="loading hidden">
+      <div class="results-grid">
+        <div class="video-card skeleton-card">
+          <div class="thumb-wrap skeleton"></div>
+          <div class="card-body">
+            <div class="skeleton" style="height: 20px; width: 80%; margin-bottom: 10px;"></div>
+            <div class="skeleton" style="height: 14px; width: 40%; margin-bottom: 15px;"></div>
+            <div class="skeleton" style="height: 12px; width: 90%; margin-bottom: 5px;"></div>
+            <div class="skeleton" style="height: 12px; width: 70%;"></div>
+          </div>
+        </div>
+        <div class="video-card skeleton-card">
+          <div class="thumb-wrap skeleton"></div>
+          <div class="card-body">
+            <div class="skeleton" style="height: 20px; width: 80%; margin-bottom: 10px;"></div>
+            <div class="skeleton" style="height: 14px; width: 40%; margin-bottom: 15px;"></div>
+            <div class="skeleton" style="height: 12px; width: 90%; margin-bottom: 5px;"></div>
+            <div class="skeleton" style="height: 12px; width: 70%;"></div>
+          </div>
+        </div>
+        <div class="video-card skeleton-card">
+          <div class="thumb-wrap skeleton"></div>
+          <div class="card-body">
+            <div class="skeleton" style="height: 20px; width: 80%; margin-bottom: 10px;"></div>
+            <div class="skeleton" style="height: 14px; width: 40%; margin-bottom: 15px;"></div>
+            <div class="skeleton" style="height: 12px; width: 90%; margin-bottom: 5px;"></div>
+            <div class="skeleton" style="height: 12px; width: 70%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error state -->
+    <div id="error-box" class="error-box hidden"></div>
+
+    <!-- End of results -->
+    <div id="end-msg" class="end-msg hidden">✦ No more results</div>
+  </main>
+
+  <!-- Copy toast -->
+  <div id="copy-toast" class="copy-toast" aria-live="polite">Link copied!</div>
+
+  <!-- Scroll to top -->
+  <button id="scroll-to-top" class="scroll-to-top" aria-label="Scroll to top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
